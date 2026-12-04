@@ -25,7 +25,7 @@ final class BundleTest extends BaseTestCase
         $this->assertSame('team-directory', $manifest->slug);
         $this->assertSame('officiel', $manifest->confiance);
         $this->assertSame(1, $manifest->contrat);
-        $this->assertSame(3, $manifest->contratRevision);
+        $this->assertSame(6, $manifest->contratRevision, 'le bundle utilise DroitsMagasin (révision 6)');
         $this->assertSame(TeamDirectoryBundle::class, $manifest->classe);
         $this->assertNull($manifest->compatibleAvec('0.0.1'));
     }

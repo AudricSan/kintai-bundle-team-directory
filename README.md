@@ -1,7 +1,7 @@
 # kintai-bundle-team-directory
 
 Bundle officiel **annuaire de l'équipe** de Kintai (slug `team-directory`) : une fiche enrichie par employé (présentation,
-compétences, langues parlées, loisirs) et une page annuaire des collègues par magasin. Contrat `kintai` 1, révision 3.
+compétences, langues parlées, loisirs) et une page annuaire des collègues par magasin. Contrat `kintai` 1, révision 6.
 
 ## Fonctionnement
 

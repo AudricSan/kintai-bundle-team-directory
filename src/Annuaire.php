@@ -6,11 +6,12 @@ namespace Kintai\Bundles\TeamDirectory;
 
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
+use Kintai\Contract\Droits\DroitsMagasin;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Confidentialité de l'annuaire : qui voit qui. Un collègue est un compte actif, membre actif d'un magasin non supprimé où
- * le lecteur est aussi membre actif. La permission `users.view` du noyau élargit : globale, toute l'organisation ; limitée à des
+ * le lecteur est aussi membre actif. La permission `users.view` du noyau (service `DroitsMagasin` du contrat) élargit : globale, toute l'organisation ; limitée à des
  * magasins, ces magasins en plus (même règle que l'avatar du noyau). Une fiche masquée sort de l'annuaire pour tous sauf son titulaire.
  * Inconnu, inactif, hors périmètre ou masqué : la même réponse 404 (aucune fuite sur l'existence d'un compte).
  */
@@ -108,7 +109,7 @@ final class Annuaire
      */
     private static function perimetre(int $lecteurId): ?array
     {
-        $elargi = Droits::perimetre($lecteurId, 'users.view');
+        $elargi = app(DroitsMagasin::class)->magasinsPour($lecteurId, 'users.view');
 
         if ($elargi === null) {
             return null;

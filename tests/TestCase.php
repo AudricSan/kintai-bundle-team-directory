@@ -15,17 +15,21 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Translation\FileLoader;
 use Illuminate\Translation\Translator;
 use Illuminate\Validation\Factory as ValidationFactory;
+use Kintai\Contract\Droits\DroitsMagasin;
 use PHPUnit\Framework\TestCase as BaseTestCase;
 use ReflectionProperty;
 
 /**
  * Mini-conteneur Illuminate : traducteur (langues du bundle) et base SQLite en mémoire avec les migrations du bundle,
- * plus les tables `users`, `stores`, `store_user`, `role_assignments` et `role_permissions` du noyau (colonnes réelles
- * utiles au bundle) : le bundle y lit sans que l'application complète soit chargée.
+ * plus les tables `users`, `stores` et `store_user` du noyau (colonnes réelles utiles au bundle) et un faux `DroitsMagasin`
+ * lié au conteneur : le bundle y lit sans que l'application complète soit chargée.
  */
 abstract class TestCase extends BaseTestCase
 {
     protected Capsule $capsule;
+
+    /** Faux service de droits du noyau, lié au conteneur (contrat, révision 6). */
+    protected DroitsMagasinFaux $droitsMagasin;
 
     protected function setUp(): void
     {
@@ -49,6 +53,9 @@ abstract class TestCase extends BaseTestCase
         Facade::clearResolvedInstances();
         // `setFacadeApplication` exige le contrat `Application` du framework complet ; un simple conteneur suffit aux façades.
         (new ReflectionProperty(Facade::class, 'app'))->setValue(null, $conteneur);
+
+        $this->droitsMagasin = new DroitsMagasinFaux;
+        $conteneur->instance(DroitsMagasin::class, $this->droitsMagasin);
 
         $this->tablesDuNoyau();
 
@@ -93,17 +100,6 @@ abstract class TestCase extends BaseTestCase
             $table->unsignedBigInteger('user_id');
             $table->boolean('actif')->default(true);
         });
-
-        Schema::create('role_permissions', function (Blueprint $table) {
-            $table->unsignedBigInteger('role_id');
-            $table->string('cle');
-        });
-
-        Schema::create('role_assignments', function (Blueprint $table) {
-            $table->unsignedBigInteger('user_id');
-            $table->unsignedBigInteger('role_id');
-            $table->unsignedBigInteger('store_id')->nullable();
-        });
     }
 
     protected function utilisateur(int $id, string $nom, bool $actif = true, ?string $email = null, ?string $avatar = null): void
@@ -129,12 +125,10 @@ abstract class TestCase extends BaseTestCase
     }
 
     /**
-     * Donne une permission à un utilisateur par un rôle sur mesure : global (`$magasinId` nul) ou propre à un magasin.
+     * Donne une permission à un utilisateur (faux `DroitsMagasin`) : global (`$magasinId` nul) ou propre à un magasin.
      */
     protected function droit(int $userId, string $cle, ?int $magasinId = null): void
     {
-        $roleId = (int) DB::table('role_permissions')->max('role_id') + 1;
-        DB::table('role_permissions')->insert(['role_id' => $roleId, 'cle' => $cle]);
-        DB::table('role_assignments')->insert(['user_id' => $userId, 'role_id' => $roleId, 'store_id' => $magasinId]);
+        $this->droitsMagasin->accorder($userId, [$cle], $magasinId);
     }
 }
