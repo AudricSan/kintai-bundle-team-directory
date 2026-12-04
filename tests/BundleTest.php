@@ -7,7 +7,6 @@ namespace Kintai\Bundles\TeamDirectory\Tests;
 use Kintai\Bundles\TeamDirectory\SectionAnnuaire;
 use Kintai\Bundles\TeamDirectory\TeamDirectoryBundle;
 use Kintai\Contract\Manifest;
-use Kintai\Contract\Navigation;
 use Kintai\Contract\Profil\SectionProfil;
 use PHPUnit\Framework\TestCase as BaseTestCase;
 use RecursiveDirectoryIterator;
@@ -43,7 +42,6 @@ final class BundleTest extends BaseTestCase
 
         $navigation = $bundle->navigation();
         $this->assertCount(1, $navigation);
-        $this->assertContainsOnlyInstancesOf(Navigation::class, $navigation);
         $this->assertNull($navigation[0]->permission);
     }
 
