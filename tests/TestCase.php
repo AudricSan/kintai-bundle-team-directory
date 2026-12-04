@@ -118,7 +118,11 @@ abstract class TestCase extends BaseTestCase
         DB::table('store_user')->insert(['store_id' => $storeId, 'user_id' => $userId, 'actif' => $actif]);
     }
 
-    /** Fiche enrichie d'un utilisateur (colonnes du bundle). */
+    /**
+     * Fiche enrichie d'un utilisateur (colonnes du bundle).
+     *
+     * @param  array<string, mixed>  $valeurs
+     */
     protected function fiche(int $userId, array $valeurs = []): void
     {
         DB::table('team_directory_fiches')->insert(['user_id' => $userId, ...$valeurs]);

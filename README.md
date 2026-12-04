@@ -32,3 +32,11 @@ API REST, journal et webhooks, reprise des anciennes colonnes `bio`, `skills`, `
 ## Tests
 
 `../kintai-app/vendor/bin/phpunit` depuis le dépôt (ou `KINTAI_APP_PATH`).
+
+## Analyse statique
+
+PHPStan niveau 6, sans baseline (config `phpstan.neon`, extension larastan de l'application hôte). Depuis la racine du bundle :
+
+```
+KINTAI_APP_PATH=D:/audri/Xamp/htdocs/kintai-app ../kintai-app/vendor/bin/phpstan analyse -c phpstan.neon --no-progress --memory-limit=1G
+```
