@@ -1,0 +1,27 @@
+{
+    "name": "kintai/bundle-team-directory",
+    "description": "Bundle officiel Kintai : fiche enrichie (bio, compétences, langues, loisirs) et annuaire de l'équipe par magasin.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kintai\\Bundles\\TeamDirectory\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kintai\\Bundles\\TeamDirectory\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
